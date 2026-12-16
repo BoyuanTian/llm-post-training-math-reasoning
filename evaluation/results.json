@@ -1,0 +1,43 @@
+{
+  "source": "Historical team experiments on Qwen3-0.6B-Base. These aggregates are independent of the example runs in this repository.",
+  "gsm8k_test": {
+    "n": 1319,
+    "decoding": "Zero-shot greedy decoding, up to 768 new tokens.",
+    "models": {
+      "lora":     {"step": 200, "correct": 766, "compliant": 1285, "lenient_correct": 768},
+      "sft":      {"step": 160, "correct": 826, "compliant": 1299, "lenient_correct": 828, "mean_words": 110.652009},
+      "grpo_200": {"step": 200, "correct": 884, "compliant": 1302, "lenient_correct": 885, "mean_words": 113.191812},
+      "grpo":     {"step": 400, "correct": 888, "compliant": 1306, "lenient_correct": 889, "mean_words": 112.438211},
+      "dpo_a":    {"step": 100, "correct": 891, "compliant": 1306, "lenient_correct": 892, "mean_words": 113.6},
+      "dpo_b":    {"step": 100, "correct": 860, "compliant": 1310, "lenient_correct": 860, "mean_words": 99.383624},
+      "simpo":    {"step": 100, "correct": 855, "compliant": 1305, "lenient_correct": 856, "mean_words": 94.121304}
+    },
+    "paired_correct": {"both": 792, "simpo_only": 63, "dpo_b_only": 68, "neither": 396},
+    "notes": "Correct counts require a matching tagged answer. Mean words use whitespace splitting. LoRA comes from the report and run log, DPO-A from the report, and the remaining models from saved predictions."
+  },
+  "judge_pool": {
+    "n": 100,
+    "models": {
+      "simpo": {"correct": 85, "mean_tokens": 136.41},
+      "dpo_b": {"correct": 91, "mean_tokens": 145.88}
+    },
+    "verdicts": {"simpo": 40, "tie": 35, "dpo_b": 25},
+    "by_correctness": {
+      "both":       {"simpo": 36, "tie": 31, "dpo_b": 14},
+      "simpo_only": {"simpo": 4, "tie": 0, "dpo_b": 0},
+      "dpo_b_only": {"simpo": 0, "tie": 0, "dpo_b": 10},
+      "neither":    {"simpo": 0, "tie": 4, "dpo_b": 1}
+    },
+    "notes": "Separate held-out comparisons between SimPO and DPO-B. Counts include ties. Mean tokens use recorded generation lengths."
+  },
+  "grpo_ablation": {
+    "steps": [11, 50],
+    "prompts_per_step": 8,
+    "runs": [
+      {"k": 2, "reward_mean": 0.463750, "reward_variance": 0.01793203, "rollout_sec_mean": 1.163175, "rollout_sec_variance": 0.05577694, "kl_mean": 0.00089804},
+      {"k": 4, "reward_mean": 0.479297, "reward_variance": 0.01400034, "rollout_sec_mean": 1.307225, "rollout_sec_variance": 0.02786197, "kl_mean": 0.00112446},
+      {"k": 8, "reward_mean": 0.512773, "reward_variance": 0.01576927, "rollout_sec_mean": 1.477800, "rollout_sec_variance": 0.00446366, "kl_mean": 0.00143206}
+    ],
+    "notes": "K is the number of completions per prompt. One run per K. Population variances are over 40 per-step observations, including both endpoints."
+  }
+}

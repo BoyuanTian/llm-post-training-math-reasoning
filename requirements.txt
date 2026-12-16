@@ -1,0 +1,2 @@
+# Offline arithmetic demo and numerical tests (Python 3.11+)
+torch>=2.8,<3

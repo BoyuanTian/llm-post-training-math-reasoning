@@ -1,0 +1,32 @@
+# Python and editors
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+.env
+.env.*
+.DS_Store
+.ipynb_checkpoints/
+.vscode/
+.idea/
+# Experiment data and model artifacts
+.cache/
+runs/
+outputs/
+wandb/
+data/
+datasets/
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.jsonl
+*.log
+*.out
+*.err
+*.zip
+*.pem
+*.key

@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "train_size": 128,
+  "test_size": 16,
+  "max_tokens": 256,
+  "sft":   {"steps": 20, "batch_size": 2, "lr": 0.00002},
+  "lora":  {"steps": 20, "batch_size": 2, "lr": 0.0002, "targets": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"], "rank": 16, "alpha": 32},
+  "grpo":  {"steps": 10, "batch_size": 1, "lr": 0.000001, "group_size": 4, "updates": 2, "kl_weight": 0.004},
+  "dpo":   {"steps": 10, "batch_size": 2, "lr": 0.0000003, "beta": 0.1},
+  "simpo": {"steps": 10, "batch_size": 2, "lr": 0.0000003, "beta": 2.0, "gamma": 1.0}
+}
